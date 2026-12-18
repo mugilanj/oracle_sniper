@@ -318,11 +318,11 @@ def run():
             except oci.exceptions.ServiceError as err:
                 if is_capacity_error(err):
                     log(f"#{attempt} {size}: out of capacity")
-                    time.sleep(225)
+                    time.sleep(180)
                     continue
                 if err.status == 429:
                     log(f"#{attempt} rate limited (429) - backing off")
-                    wait = RETRY_INTERVAL * 3
+                    wait = RETRY_INTERVAL * 2
                     break
                 if err.code == "LimitExceeded" or "limit" in (err.message or "").lower():
                     # Quota partly used elsewhere? A smaller size may still fit.
